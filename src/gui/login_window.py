@@ -30,9 +30,6 @@ class LoginWindow(QWidget):
         if icon_path.exists():
             self.setWindowIcon(QIcon(str(icon_path)))
         
-        # Полноэкранный режим
-        self.showFullScreen()
-        
         # Основной layout с центрированием
         main_layout = QVBoxLayout()
         main_layout.setSpacing(20)
@@ -159,6 +156,9 @@ class LoginWindow(QWidget):
                 background-color: #f5f5f5;
             }
         """)
+        
+        # Полноэкранный режим (после полной инициализации UI)
+        self.showFullScreen()
     
     def handle_login(self):
         """Обработка попытки входа"""
@@ -182,5 +182,7 @@ class LoginWindow(QWidget):
     def showEvent(self, event):
         """При показе окна фокус на поле логина"""
         super().showEvent(event)
-        self.username_input.setFocus()
+        # Проверяем, что username_input уже создан
+        if hasattr(self, 'username_input') and self.username_input:
+            self.username_input.setFocus()
 

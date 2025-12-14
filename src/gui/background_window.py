@@ -1,7 +1,7 @@
 """
 Окно фонового режима для обычных пользователей
 """
-from PyQt6.QtWidgets import QSystemTrayIcon, QMenu, QApplication
+from PyQt6.QtWidgets import QSystemTrayIcon, QMenu, QApplication, QStyle
 from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QIcon, QAction
 from typing import Optional
@@ -36,7 +36,12 @@ class BackgroundWindow:
         if icon_path.exists():
             icon = QIcon(str(icon_path))
         else:
-            icon = QApplication.style().standardIcon(QApplication.style().StandardPixmap.SP_ComputerIcon)
+            # Правильный синтаксис для PyQt6
+            app = QApplication.instance()
+            if app:
+                icon = app.style().standardIcon(QStyle.StandardPixmap.SP_ComputerIcon)
+            else:
+                icon = QIcon()  # Пустая иконка если приложение не инициализировано
         
         self.tray_icon = QSystemTrayIcon(icon, QApplication.instance())
         self.tray_icon.setToolTip("MonitorUSB - Мониторинг USB устройств")
